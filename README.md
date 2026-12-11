@@ -19,6 +19,8 @@ Open `index.html` in a browser. It is one file, with no build step and no depend
 - **Retype** (or press `R`): start the typing again.
 - **Mono**: one ink colour instead of syntax colours.
 - **Invert**: for photos with a light background.
+- **Save JPG**: the code column as it stands right now, as a picture. On a high-density display it is twice the size it has on screen.
+- **Save GIF**: types the portrait again from the first key and records it as a looping GIF (about 16 seconds, up to 540 pixels wide, around 1 MB). It takes as long as the typing does. Retyping, resizing, changing the size or the colours, loading another photo or code file, or hiding the tab cancels it.
 - **Size** and **Contrast**: character size and how hard the light is.
 
 ## Getting a good portrait
@@ -45,9 +47,13 @@ The portrait the page opens with is embedded in `index.html`, in the `<img id="f
 
 With reduced motion turned on in the system settings, the page skips the typing and shows the finished portrait.
 
+## Embedding
+
+A page that embeds this one somewhere downloads cannot start (a sandboxed frame, for instance) can define `window.hostSave(blob, name)` before the script runs. Files are then handed to that function instead of being downloaded.
+
 ## Privacy
 
-Everything happens in your browser. Photos and code you load are never uploaded, stored or sent anywhere. The page sets a Content Security Policy that blocks every connection except Google Fonts, which serves its stylesheet and font files (some are fetched on demand, for accented or non-Latin characters in the code you load). There are no analytics, cookies or trackers.
+Everything happens in your browser. Photos and code you load are never uploaded, stored or sent anywhere. The JPEG and the GIF are made in the page as well (the GIF by a small encoder in the source) and go straight to your downloads. The page sets a Content Security Policy that blocks every connection except Google Fonts, which serves its stylesheet and font files (some are fetched on demand, for accented or non-Latin characters in the code you load). There are no analytics, cookies or trackers.
 
 ## Browser support
 
