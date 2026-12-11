@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code portrait</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A portrait typed out of its own source code. Load a photo and watch the page write it, character by character.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Code portrait: graphite ground, sand ink, coral caret. JetBrains Mono for the code, IBM Plex Sans for the controls. */
+:root{color-scheme:dark;--bg:#0e100f;--bar:#151816;--line:#262a27;--ink:#e8e2d4;--dim:#8f8a7e;--acc:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--bar);border-bottom:1px solid var(--line);padding:6px 12px 6px 0}
+.tab{display:inline-flex;align-items:center;gap:8px;height:44px;max-width:240px;padding:0 18px;background:var(--bg);border-right:1px solid var(--line);font:500 13px "JetBrains Mono",ui-monospace,monospace;color:var(--ink);margin-block:-6px}
+.tab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+.btn{appearance:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#1b1f1c;color:var(--ink);font:500 14px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.btn:hover{border-color:#3a403b}
+.btn:focus-visible,.rng input:focus-visible,.vh:focus-visible+.btn{outline:2px solid var(--acc);outline-offset:2px}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#1a0d08}
+.btn[aria-pressed=true]{border-color:var(--acc);color:#ffd9c9}
+.rng{display:inline-flex;align-items:center;gap:8px;color:var(--dim);font-size:13px;min-height:40px}
+.rng input{width:96px;accent-color:var(--acc)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){.bar{padding:0 8px 8px}.tab{margin:0 -8px;width:calc(100% + 16px);max-width:none;border-right:0;border-bottom:1px solid var(--line)}.tools{margin-left:0}.rng input{width:72px}}
+
+.hint{margin:0;padding:7px 14px;border-bottom:1px solid var(--line);color:var(--dim);font-size:13px}
+.hint[hidden]{display:none}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#drop{position:absolute;inset:12px;display:grid;place-items:center;padding:16px;text-align:center;border:2px dashed var(--acc);border-radius:14px;background:rgba(14,16,15,.82);font:500 20px "IBM Plex Sans",sans-serif;color:#ffd9c9;pointer-events:none}
+#drop[hidden]{display:none}
+
+.status{display:flex;gap:20px;align-items:center;height:26px;padding:0 12px;overflow:hidden;white-space:nowrap;background:var(--acc);color:#1a0d08;font:500 12.5px "JetBrains Mono",ui-monospace,monospace}
+.status span{flex:none}
+.status #state{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.status .end{margin-left:auto}
+@media(max-width:600px){.status .end{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="bar">
+  <span class="tab"><i class="dot"></i><span id="name">portrait.js</span></span>
+  <div class="tools">
+    <input class="vh" id="file" type="file" accept="image/*"><label class="btn primary" for="file">Load photo</label>
+    <input class="vh" id="codefile" type="file" accept=".js,.mjs,.ts,.tsx,.jsx,.py,.c,.h,.cpp,.cs,.java,.go,.rs,.rb,.php,.swift,.kt,.sh,.lua,.glsl,.css,.html,.json,.md,.txt,text/*"><label class="btn" for="codefile">Load code</label>
+    <button class="btn" id="retype" type="button">Retype</button>
+    <button class="btn" id="pal" type="button" aria-pressed="false">Mono</button>
+    <button class="btn" id="inv" type="button" aria-pressed="false">Invert</button>
+    <label class="rng">Size <input id="size" type="range" min="6" max="16" step="1" value="8"></label>
+    <label class="rng">Contrast <input id="con" type="range" min="0.6" max="2.6" step="0.05" value="1.3"></label>
+  </div>
+</header>
+
+<p class="hint" id="hint">This is a sample drawing, and the code being typed is this page's own source. Load a photo, drop one here, or paste one. Nothing is uploaded: it all stays in your browser.</p>
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="A portrait made of lines of code. Move the pointer over it to scatter the characters."></canvas>
+  <div id="drop" hidden>Drop it here: a photo becomes the portrait, a code file becomes the ink</div>
+</main>
+
+<footer class="status">
+  <span id="state" role="status">typing the portrait</span>
+  <span id="pos">Ln 1, Col 1</span>
+  <span id="count"></span>
+  <span class="end">UTF-8 · R: retype</span>
+</footer>
+
+</div>
+
+<script type="module" id="src">
+/* portrait.js · The lines you are reading are the code that draws this face: the page types its own
+   source. Every character is a pixel and takes its brightness from the matching spot in a photo. There
+   is no image behind the text: an empty cell stays empty. Load your own photo or your own code. */
+// ==== 1 · STAGE ====================================================================================
+const $ = (s) => document.querySelector(s);  // shorthand: find one element on the page by its selector
+const canvas = $('#cv'), stage = $('#stage');  // the canvas characters are stamped on, and its frame
+const ctx = canvas.getContext('2d', { alpha: false });  // no transparency needed, so drawing is faster
+const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;  // skip the animation if asked
+const PAPER = '#0e100f', SECONDS = 12, CURVE = 2.2;  // background, typing time, how typing speeds up
+const LEVELS = 20, KINDS = 8;  // brightness steps a character can take, and how many syntax colours
+const THEMES = {  // colours in order: name, keyword, string, number, function, sign, comment, hot
+  syntax: ['#e8e2d4', '#ff8a6b', '#b5d98a', '#f2c46d', '#8ec5ff', '#a29d90', '#8a867b', '#ffd9a8'],
+  mono: ['#ece6d8', '#ece6d8', '#ece6d8', '#ece6d8', '#ece6d8', '#ece6d8', '#ece6d8', '#ffb08f'],
+};  // the "Mono" button picks the second set: colour goes quiet and light alone draws the portrait
+// ==== 2 · STATE ====================================================================================
+let code = $('#src').textContent.replace(/^\s*\n|\s+$/g, '');  // the code to type: this very tag
+let photo = null, theme = 'syntax', contrast = 1.3, invert = false, size = 8;  // what the viewer sets
+let dpr, font, cw, ch, cell, pad, left, cols, rows, N;  // the grid and its measures, in device pixels
+let glyphs, glyphOf, noise, ink, atlas, atlasX, atlasY;  // character shapes and the pre-printed sheet
+let chr, kind, lum, lineNo, rowA, rowB, keys, total;  // the cells, and where each row starts and ends
+let ox, oy, vx, vy, heat, mask, awake, moving = [];  // offset, speed and heat of characters once hit
+let typed = 0, struck = 0, phase = 'type', t0 = 0, settle = 0;  // how far the typing is, in which phase
+let stale = true, wake = 0, under = null, still = null;  // cached frames and the "draw again" flags
+let ready = false, auto = true, notice = '', noticeUntil = 0, shown = '';  // first layout, status line
+const mouse = { x: -1e5, y: -1e5, dx: 0, dy: 0, on: false, reach: 80, push: 3 };  // the pointer
+// ==== 3 · PHOTO TO LIGHT ===========================================================================
+function readPhoto() {  // fits the photo to the code column and reads one brightness value per cell
+  const W = cols * cw, H = rows * ch, iw = photo.naturalWidth || photo.width;  // column, photo width
+  const ih = photo.naturalHeight || photo.height, s = Math.max(W / iw, H / ih);  // scale to cover
+  const sw = W / s, sh = H / s, big = sheet(cols * 4, rows * 4), small = sheet(cols, rows);
+  const b = big.getContext('2d'), g = small.getContext('2d', { willReadFrequently: true });
+  b.imageSmoothingQuality = g.imageSmoothingQuality = 'high';  // shrinking in two steps reads cleaner
+  b.drawImage(photo, (iw - sw) / 2, (ih - sh) * 0.3, sw, sh, 0, 0, big.width, big.height);  // crop
+  g.drawImage(big, 0, 0, cols, rows);  // four times too large first, then one pixel per cell: a mean
+  const px = g.getImageData(0, 0, cols, rows).data, raw = new Float32Array(N);  // raw brightness
+  for (let i = 0; i < N; i++) {  // weigh the channels the way the eye does: green most, blue least
+    raw[i] = (0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2]) / 255;
+  }  // the result: one number per cell, from 0 (dark) to 1 (bright); the colour of the photo is dropped
+  sharpen(raw);  // local contrast, so small features such as eyes, brows and lips stand out a little
+  const sorted = Float32Array.from(raw).sort(), lo = sorted[Math.floor(N * 0.02)];  // darkest 2%
+  const span = Math.max(0.05, sorted[Math.floor(N * 0.98)] - lo);  // drop the brightest 2% as well
+  lum = new Float32Array(N);  // so that a flat or underexposed photo still runs from black to white
+  for (let i = 0; i < N; i++) {  // for every cell: stretch, invert if asked, open the contrast, soften
+    let v = Math.min(1, Math.max(0, (raw[i] - lo) / span));  // 0 is the darkest spot, 1 the brightest
+    if (invert) v = 1 - v;  // on a light backdrop the face comes out dark; "Invert" flips it back
+    v = Math.min(1, Math.max(0, 0.5 + (v - 0.5) * contrast));  // contrast opens outwards from mid grey
+    lum[i] = 0.1 + 0.9 * Math.pow(v, 1.4);  // floor of 0.1: even in the darkest spot code is a ghost
+  }  // empty cells get a value too, but with no character to print there, nothing ever shows in them
+  stale = true;  // the light changed, so the cached finished frame is out of date and is stamped again
+}  // from here on the portrait is only this grid of numbers: the photo itself is never shown
+// ==== 4 · STAMPING A CHARACTER =====================================================================
+const cellX = (i) => Math.round(left + (i % cols) * cw);  // left edge of cell number i on the canvas
+const cellY = (i) => pad + Math.floor(i / cols) * ch;  // and its top edge; cells are counted row by row
+function stamp(g, i, live) {  // prints one character: light from the photo, colour from the syntax
+  let v = lum[i] * ink[chr[i]], k = kind[i], c = chr[i], x = cellX(i), y = cellY(i);  // light × ink
+  const fresh = cols * 1.5, age = typed - i;  // the last line and a half behind the caret is "wet ink"
+  if (phase === 'type' && age < fresh && v < 0.8) v += (0.8 - v) * (1 - age / fresh) ** 2;  // glows
+  if (live) {  // live drawing: a character the pointer touched has moved, warmed, maybe changed shape
+    x += ox[i]; y += oy[i];  // its current offset, in pixels, while it springs back to where it belongs
+    if (heat[i] > 0.01) v += heat[i] * 0.55;  // a warm character glows, then cools back to its tone
+    if (heat[i] > 0.3) k = 7;  // hot enough, it swaps its syntax colour for the theme's last, hot one
+    if (mask[i]) c = mask[i];  // and for a moment it turns into some other sign, such as { } ; = or +
+  }  // none of this applies to the still drawing: the finished portrait is stamped once and kept
+  const L = Math.min(LEVELS - 1, Math.round(v * (LEVELS - 1))), s = k * LEVELS + L;  // step, strip
+  const sx = atlasX[s] + c * cell, sy = atlasY[s];  // where this colour, step and shape are kept
+  g.drawImage(atlas, sx, sy, cell, ch, Math.round(x), Math.round(y), cell, ch);  // copy it across
+}  // code is never typeset again per frame; a ready-made character is copied, so thousands stay fluid
+// ==== 5 · THE DESK =================================================================================
+function desk(g, row) {  // paints the paper, the highlight on the active line and the line numbers
+  g.fillStyle = PAPER; g.fillRect(0, 0, canvas.width, canvas.height);  // graphite everywhere first
+  g.fillStyle = phase === 'type' ? 'rgba(255,255,255,0.04)' : PAPER;  // while typing, the active line
+  g.fillRect(0, pad + row * ch, canvas.width, ch);  // is lit a little, as in any editor, then goes out
+  g.font = `${Math.max(6, size - 1) * dpr}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
+  g.textAlign = 'right'; g.textBaseline = 'middle'; g.globalAlpha = 1 - 0.6 * settle;  // fades later
+  for (let r = 0; r <= row; r++) if (lineNo[r]) {  // a wrapped line has no number on its second row
+    g.fillStyle = phase === 'type' && r === row ? '#c9c3b5' : '#4a4e4a';  // active number is lighter
+    g.fillText(lineNo[r], left - cw * 1.5, pad + r * ch + ch / 2);  // right-aligned, left of the column
+  }  // the numbers are real: they are the lines of this file; line 1 is the top line of the note above
+  g.globalAlpha = 1;  // put the opacity back, so that whatever is drawn next is fully opaque again
+}  // if you have read this far: the rest is in the same file. Pointer physics, typing loop, layout
+// ==== 6 · THE REST =================================================================================
+function sharpen(raw) {
+  // Local contrast: the more a cell differs from the 5×5 average around it, the more that difference is pushed.
+  // Details only a few cells wide (an eye, a brow, a lip) would otherwise vanish on a grid this coarse.
+  const blur = new Float32Array(N), DETAIL = 0.9;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    let sum = 0, n = 0;
+    for (let y = Math.max(0, r - 2); y <= Math.min(rows - 1, r + 2); y++) {
+      for (let x = Math.max(0, c - 2); x <= Math.min(cols - 1, c + 2); x++) { sum += raw[y * cols + x]; n++; }
+    }
+    blur[r * cols + c] = sum / n;
+  }
+  for (let i = 0; i < N; i++) raw[i] = Math.min(1, Math.max(0, raw[i] + (raw[i] - blur[i]) * DETAIL));
+}
+
+function draw(now) {
+  const end = Math.min(typed, N - 1), row = Math.floor(end / cols);
+  if (phase === 'done') {
+    // The finished portrait is stamped once and kept; after that only the characters the pointer touches are redrawn.
+    if (stale) {
+      under = sheet(canvas.width, canvas.height); still = sheet(canvas.width, canvas.height);
+      desk(under.getContext('2d'), rows - 1);
+      const g = still.getContext('2d');
+      g.drawImage(under, 0, 0);
+      for (let i = 0; i < N; i++) if (chr[i]) stamp(g, i, false);
+      stale = false;
+    }
+    ctx.drawImage(still, 0, 0);
+    for (const i of moving) ctx.drawImage(under, cellX(i), cellY(i), cell, ch, cellX(i), cellY(i), cell, ch);
+    for (const i of moving) stamp(ctx, i, true);
+  } else {
+    desk(ctx, row);
+    for (let i = 0; i < typed; i++) if (chr[i]) stamp(ctx, i, true);
+    if (phase === 'type' || Math.floor(now / 200) % 2) {
+      ctx.fillStyle = '#ff7a59';
+      ctx.fillRect(typed < N ? cellX(end) : cellX(end) + cell, cellY(end) + 1, Math.max(2, Math.round(dpr * 2)), ch - 2);
+    }
+  }
+  if (mouse.on) {
+    ctx.strokeStyle = 'rgba(255,122,89,0.35)'; ctx.lineWidth = dpr;
+    ctx.beginPath(); ctx.arc(mouse.x, mouse.y, mouse.reach * 0.3, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+
+function shove(x, y, reach, power, swirl) {
+  // Pushes the characters around the pointer away from it, twists them a little and warms them up.
+  const c0 = Math.max(0, Math.floor((x - reach - left) / cw)), c1 = Math.min(cols - 1, Math.ceil((x + reach - left) / cw));
+  const r0 = Math.max(0, Math.floor((y - reach - pad) / ch)), r1 = Math.min(rows - 1, Math.ceil((y + reach - pad) / ch));
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+    const i = r * cols + c;
+    if (!chr[i] || i >= typed) continue;
+    const dx = left + (c + 0.5) * cw + ox[i] - x, dy = pad + (r + 0.5) * ch + oy[i] - y, d = Math.hypot(dx, dy) || 1;
+    if (d > reach) continue;
+    const f = (1 - d / reach) ** 2, k = f * power;
+    vx[i] += (dx / d) * k - (dy / d) * k * swirl + mouse.dx * f * 0.25;
+    vy[i] += (dy / d) * k + (dx / d) * k * swirl + mouse.dy * f * 0.25;
+    heat[i] = Math.min(1, heat[i] + f * 0.5);
+    if (!awake[i]) { awake[i] = 1; moving.push(i); }
+  }
+}
+
+function relax() {
+  // Spring and damping: every character returns to its own cell, and as it cools it becomes itself again.
+  for (let j = moving.length - 1; j >= 0; j--) {
+    const i = moving[j];
+    vx[i] = (vx[i] - ox[i] * 0.07) * 0.86; vy[i] = (vy[i] - oy[i] * 0.07) * 0.86;
+    ox[i] += vx[i]; oy[i] += vy[i]; heat[i] *= 0.93;
+    if (heat[i] > 0.2 && Math.random() < heat[i] * 0.35) mask[i] = noise[Math.floor(Math.random() * noise.length)];
+    else if (heat[i] < 0.12) mask[i] = 0;
+    if (Math.abs(ox[i]) + Math.abs(oy[i]) < 0.1 && Math.abs(vx[i]) + Math.abs(vy[i]) < 0.04 && heat[i] < 0.02) {
+      ox[i] = oy[i] = vx[i] = vy[i] = heat[i] = mask[i] = awake[i] = 0;
+      moving[j] = moving[moving.length - 1]; moving.pop(); wake = 1;
+    }
+  }
+}
+
+let last = performance.now(), tick = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!ready) return;
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (phase === 'type') {
+    // Typing speed: like a hand at first, then flowing. The portrait appears in the same moment, line by line.
+    const x = (now - t0) / 1000 / SECONDS;
+    struck = x >= 1 ? total : Math.max(0, Math.floor(total * (Math.exp(CURVE * x) - 1) / (Math.exp(CURVE) - 1)));
+    typed = x >= 1 ? N : caret(struck);
+    if (x >= 1) phase = 'settle';
+  } else if (phase === 'settle') {
+    settle = Math.min(1, settle + (calm ? 1 : dt / 0.8));
+    if (settle === 1) { phase = 'done'; stale = true; }
+  }
+  if (mouse.on) shove(mouse.x, mouse.y, mouse.reach, mouse.push, 0.35);
+  mouse.dx *= 0.7; mouse.dy *= 0.7;
+  relax();
+  if (phase !== 'done' || moving.length || stale || mouse.on || wake > 0) { draw(now); wake = Math.max(0, wake - 1); }
+  if (tick++ % 8 === 0) report();
+}
+
+function begin() {
+  phase = calm ? 'settle' : 'type'; t0 = performance.now(); settle = 0; stale = true;
+  typed = calm ? N : 0; struck = calm ? total : 0;
+}
+
+function layout() {
+  // The code is laid out the way an editor would: indentation and blank lines are kept, and a line
+  // too long for the column wraps at its edge. An empty cell stays empty; only characters carry the face.
+  chr = new Uint8Array(N); kind = new Uint8Array(N); lineNo = new Int32Array(rows);
+  rowA = new Int16Array(rows); rowB = new Int16Array(rows); keys = new Int32Array(rows + 1);
+  const lines = code.split('\n');
+  let r = 0, n = 0;
+  while (r < rows) {
+    for (let li = 0, at = 0; li < lines.length && r < rows; at += lines[li].length + 1, li++) {
+      const text = lines[li], indent = Math.min(text.search(/\S|$/), cols >> 1);
+      n++;
+      for (let a = 0, first = true; (first || a < text.length) && r < rows; first = false, r++) {
+        const off = first ? 0 : indent;
+        let b = Math.min(text.length, a + cols - off);
+        if (b < text.length) { const gap = text.lastIndexOf(' ', b - 1); if (gap > a + (b - a) / 2) b = gap + 1; }
+        for (let k = a; k < b; k++) { chr[r * cols + off + k - a] = glyph(text[k]); kind[r * cols + off + k - a] = kinds[at + k]; }
+        lineNo[r] = first ? n : 0;
+        rowA[r] = Math.max(off, indent); rowB[r] = off + text.slice(a, b).trimEnd().length;
+        keys[r + 1] = keys[r] + Math.max(0, rowB[r] - rowA[r]) + 1;
+        a = b;
+      }
+    }
+  }
+  total = keys[rows];
+}
+
+function caret(n) {
+  // After n keystrokes, which cell is the caret in? Indentation arrives by itself, as it does in an editor.
+  let r = 0;
+  while (r < rows - 1 && keys[r + 1] <= n) r++;
+  return r * cols + Math.max(0, Math.min(rowB[r], rowA[r] + n - keys[r]));
+}
+
+function measure() {
+  const box = stage.getBoundingClientRect();
+  dpr = Math.min(2, devicePixelRatio || 1);
+  canvas.width = Math.round(box.width * dpr); canvas.height = Math.round(box.height * dpr);
+  font = `${size * dpr}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
+  ctx.font = font;
+  cw = ctx.measureText('M').width; ch = Math.round(size * 1.2 * dpr); cell = Math.ceil(cw); pad = Math.round(10 * dpr);
+  const gutter = Math.ceil(cw * 5.5), room = Math.floor((canvas.width - gutter - pad) / cw);
+  rows = Math.max(4, Math.floor((canvas.height - pad * 2) / ch));
+  // The column wraps at the code's own line length; its shape is kept between 3:5 and 4:5 so that a face fits.
+  const wide = (ratio) => Math.round(rows * ch * ratio / cw);
+  cols = Math.max(24, Math.min(room, wide(0.8), Math.max(wrapAt(), wide(0.6))));
+  N = cols * rows;
+  left = Math.round((canvas.width - gutter - cols * cw) / 2) + gutter;      // centred, like an editor in zen mode
+  mouse.reach = (60 + size * 4) * dpr; mouse.push = 3 * dpr;
+}
+
+function wrapAt() {
+  // The column opens to the longest lines of the code (bar the top 3%); anything longer wraps, as in an editor.
+  const lens = code.split('\n').slice(0, 80).map((l) => l.length).sort((a, b) => a - b);
+  return Math.max(48, Math.min(106, lens[Math.floor(lens.length * 0.97)]));
+}
+
+function fit() {
+  // The type size follows the code: a typical line should fill a column with the proportions of a portrait.
+  size = Math.max(6, Math.min(16, Math.round(stage.clientHeight * 0.72 / (0.6 * wrapAt()))));
+  $('#size').value = size;
+}
+
+function setup() {
+  if (stage.clientWidth < 2 || stage.clientHeight < 2) return;      // hidden or zero-size frame: wait for a resize
+  if (auto) fit();
+  measure(); layout(); readPhoto(); buildAtlas();
+  ox = new Float32Array(N); oy = new Float32Array(N); vx = new Float32Array(N); vy = new Float32Array(N);
+  heat = new Float32Array(N); mask = new Uint8Array(N); awake = new Uint8Array(N); moving = [];
+  if (!ready) { ready = true; begin(); } else if (phase !== 'type') { typed = N; struck = total; }
+  if (phase === 'type') typed = caret(struck);
+  laidOut = stage.clientWidth + 'x' + stage.clientHeight;
+  stale = true; wake = 2;
+  draw(performance.now());      // straight away: resizing clears the canvas, and it must never be shown empty
+}
+
+function learnGlyphs() {
+  // Character shapes: 0 is the space, then ASCII, then whatever else the code uses (accents, arrows, box lines).
+  glyphs = [' ']; glyphOf = new Map([[' ', 0]]);
+  const add = (c) => { if (!glyphOf.has(c) && glyphs.length < 130) { glyphOf.set(c, glyphs.length); glyphs.push(c); } };
+  for (let i = 33; i < 127; i++) add(String.fromCharCode(i));
+  // A character much wider than a cell (an emoji, a wide symbol from a fallback font) would spill: it becomes "?".
+  ctx.font = '16px "JetBrains Mono", ui-monospace, Menlo, monospace';
+  const cellWidth = ctx.measureText('M').width, seen = new Set();
+  for (const c of code) {
+    const p = c.codePointAt(0);
+    if (p < 127 || p >= 0x3000 || seen.has(c) || !c.trim()) continue;
+    seen.add(c);
+    if (ctx.measureText(c).width <= cellWidth * 1.1) add(c);
+  }
+  kinds = colorize(code);
+  noise = [...'{}()[];=+-*/<>!&|?:01#$%@xyz_'].map(glyph);
+}
+let kinds = null, laidOut = '', loads = 0;
+function glyph(c) { return glyphOf.get(c) ?? (c.trim() ? glyphOf.get('?') : 0); }
+
+function shade(hex, v) {
+  const bg = [14, 16, 15], k = Math.min(1, v * 1.15), w = Math.max(0, (v - 0.78) / 0.22) * 0.55;
+  return 'rgb(' + [1, 3, 5].map((at, j) => {
+    const x = bg[j] + (parseInt(hex.slice(at, at + 2), 16) - bg[j]) * k;
+    return Math.round(x + (255 - x) * w);
+  }) + ')';
+}
+
+function buildAtlas() {
+  // Every character is drawn once for every colour and every brightness step; a frame only ever copies from here.
+  const G = glyphs.length, perRow = Math.max(1, Math.floor(4096 / (G * cell))), sets = KINDS * LEVELS;
+  atlas = sheet(perRow * G * cell, Math.ceil(sets / perRow) * ch);
+  const a = atlas.getContext('2d');
+  a.textBaseline = 'middle';
+  atlasX = new Int32Array(sets); atlasY = new Int32Array(sets);
+  for (let k = 0; k < KINDS; k++) for (let L = 1; L < LEVELS; L++) {
+    const s = k * LEVELS + L, v = L / (LEVELS - 1);
+    atlasX[s] = (s % perRow) * G * cell; atlasY[s] = Math.floor(s / perRow) * ch;
+    a.font = (v > 0.8 ? '800 ' : v > 0.55 ? '600 ' : '400 ') + font;      // in bright areas the type gets heavier
+    a.fillStyle = shade(THEMES[theme][k], v);
+    for (let g = 1; g < G; g++) a.fillText(glyphs[g], atlasX[s] + g * cell, atlasY[s] + ch / 2);
+  }
+  // Ink balance: thin characters (. , -) are printed a little brighter, dense ones (@ # M) a little dimmer.
+  const probe = sheet(G * cell, ch), p = probe.getContext('2d', { willReadFrequently: true });
+  p.font = font; p.textBaseline = 'middle'; p.fillStyle = '#fff';
+  for (let g = 1; g < G; g++) p.fillText(glyphs[g], g * cell, ch / 2);
+  const d = p.getImageData(0, 0, probe.width, ch).data, cover = new Float32Array(G);
+  for (let g = 1; g < G; g++) for (let y = 0; y < ch; y++) for (let x = g * cell; x < (g + 1) * cell; x++) cover[g] += d[(y * probe.width + x) * 4 + 3];
+  const mean = cover.reduce((sum, c) => sum + c) / (G - 1);
+  ink = Float32Array.from(cover, (c) => Math.min(1.9, Math.max(0.55, Math.pow(mean / Math.max(1, c), 0.7))));
+  stale = true;
+}
+
+function colorize(text) {
+  // Syntax colours: 0 name, 1 keyword, 2 string, 3 number, 4 function, 5 sign, 6 comment. Good enough for most languages.
+  const words = new Set(('const let var function return for if else while do new of in async await class this import from export true false ' +
+    'null undefined typeof switch case break continue try catch throw def self None True False and or not elif lambda').split(' '));
+  const token = /(\/\*[\s\S]{0,4000}?\*\/|\/\/[^\n]*|#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\\n]|\\.)*`)|(\b\d[\w.]*\b)|([A-Za-z_$][\w$]*)(\s*\()?|([^\s\w])/g;
+  const out = new Uint8Array(text.length);
+  for (const m of text.matchAll(token)) {
+    const at = m.index, to = at + m[0].length;
+    if (m[1]) out.fill(6, at, to);
+    else if (m[2]) out.fill(2, at, to);
+    else if (m[3]) out.fill(3, at, to);
+    else if (m[4]) { out.fill(words.has(m[4]) ? 1 : m[5] ? 4 : 0, at, at + m[4].length); if (m[5]) out[to - 1] = 5; }
+    else out[at] = 5;
+  }
+  return out;
+}
+
+function say(text) { notice = text; noticeUntil = performance.now() + 5000; }
+function report() {
+  if (Math.min(2, devicePixelRatio || 1) !== dpr) setup();      // the window moved to a display with other scaling
+  const end = Math.min(typed, N - 1), row = Math.floor(end / cols);
+  let r = row;
+  while (r > 0 && !lineNo[r]) r--;
+  const state = performance.now() < noticeUntil ? notice
+    : { type: 'typing the portrait', settle: 'settling', done: 'ready: move the pointer over it' }[phase];
+  const pos = `Ln ${lineNo[r]}, Col ${(typed < N ? end % cols : rowB[row]) + 1}`;
+  const count = `${struck.toLocaleString('en-US')} / ${total.toLocaleString('en-US')} keys`;
+  if (state + pos + count === shown) return;
+  shown = state + pos + count;
+  $('#state').textContent = state; $('#pos').textContent = pos; $('#count').textContent = count;
+}
+
+function loadPhoto(file) {
+  // The photo never leaves this page: it is decoded here and read into the grid of numbers above.
+  const url = URL.createObjectURL(file), img = new Image(), turn = ++loads;
+  const done = () => { URL.revokeObjectURL(url); img.onload = img.onerror = null; };
+  img.onload = () => {
+    done();
+    if (turn !== loads) return;      // a newer choice has been made since
+    const before = photo;
+    try {
+      if (!img.naturalWidth || !img.naturalHeight) throw new Error('empty');
+      photo = img;
+      if (ready) {
+        readPhoto();
+        let lo = 1, hi = 0;
+        for (const v of lum) { if (v < lo) lo = v; if (v > hi) hi = v; }
+        if (hi - lo < 0.05) throw new Error('flat');
+        begin();
+      }
+      $('#hint').hidden = true; noticeUntil = 0;
+    } catch (err) {
+      photo = before;
+      if (ready) readPhoto();
+      say(err.message === 'flat' ? 'that image is one flat tone: there is nothing to draw'
+        : 'could not read that image: try a JPG, PNG or WebP');
+    }
+  };
+  img.onerror = () => { done(); say('could not open that image: try a JPG, PNG or WebP'); };
+  img.src = url;
+}
+
+function loadCode(text, name) {
+  // Only a few hundred lines can ever be on screen, so that is all that is kept of a file.
+  text = text.slice(0, 200000).replace(/\r\n?/g, '\n').replace(/\t/g, '  ');
+  text = text.split('\n').slice(0, 400).map((l) => l.slice(0, 300)).join('\n').replace(/^\s*\n/, '').trimEnd();
+  if (!text.trim()) { say('there is no code to type in that file'); return; }
+  code = text; auto = true; noticeUntil = 0;
+  $('#name').textContent = String(name).slice(0, 80);
+  learnGlyphs(); setup();
+  if (ready) begin();
+}
+
+function take(file) {
+  if (!file) return;
+  if (file.type === 'image/svg+xml' || /\.svgz?$/i.test(file.name)) say('SVG is not supported here: try a JPG, PNG or WebP');
+  else if (file.type.startsWith('image/')) loadPhoto(file);
+  else if (file.size > 2e6) say('that file is too large: pick a code file under 2 MB');
+  else file.text().then(
+    (t) => (t.includes('\0') ? say('that file is neither an image nor text') : loadCode(t, file.name)),
+    () => say('could not read that file'),
+  );
+}
+
+const spot = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) * dpr, (e.clientY - b.top) * dpr]; };
+const away = () => { mouse.on = false; mouse.dx = mouse.dy = 0; wake = 2; };
+canvas.addEventListener('pointermove', (e) => {
+  const [x, y] = spot(e);
+  if (mouse.on) { mouse.dx = x - mouse.x; mouse.dy = y - mouse.y; }
+  Object.assign(mouse, { x, y, on: true });
+});
+canvas.addEventListener('pointerdown', (e) => {
+  if (!ready) return;
+  const [x, y] = spot(e);
+  Object.assign(mouse, { x, y, on: true, dx: 0, dy: 0 });
+  shove(x, y, mouse.reach * 2.2, mouse.push * 9, 0.15);
+});
+canvas.addEventListener('pointerleave', away);
+canvas.addEventListener('pointercancel', away);
+canvas.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') away(); });
+
+for (const id of ['#file', '#codefile']) $(id).addEventListener('change', (e) => { take(e.target.files[0]); e.target.value = ''; });
+let drags = 0;
+addEventListener('dragenter', (e) => { e.preventDefault(); drags++; $('#drop').hidden = false; });
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('dragleave', () => { if (--drags <= 0) { drags = 0; $('#drop').hidden = true; } });
+addEventListener('drop', (e) => { e.preventDefault(); drags = 0; $('#drop').hidden = true; take(e.dataTransfer?.files[0]); });
+addEventListener('paste', (e) => {
+  const item = [...(e.clipboardData?.items || [])].find((it) => it.type.startsWith('image/'));
+  const text = e.clipboardData?.getData('text') || '';
+  if (item) take(item.getAsFile());
+  else if (text.trim().length > 40) loadCode(text, 'clipboard.txt');
+});
+addEventListener('keydown', (e) => {
+  if (e.key?.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat && ready) begin();
+});
+
+$('#retype').addEventListener('click', () => { if (ready) begin(); });
+$('#pal').addEventListener('click', (e) => {
+  theme = theme === 'syntax' ? 'mono' : 'syntax';
+  e.currentTarget.setAttribute('aria-pressed', theme === 'mono');
+  if (ready) buildAtlas();
+});
+$('#inv').addEventListener('click', (e) => {
+  invert = !invert;
+  e.currentTarget.setAttribute('aria-pressed', invert);
+  if (ready) readPhoto();
+});
+$('#size').addEventListener('input', (e) => { size = +e.target.value; auto = false; setup(); });
+$('#con').addEventListener('input', (e) => { contrast = +e.target.value; if (ready) readPhoto(); });
+
+function sample() {
+  // The sample portrait is not a photo: it is a head drawn here by hand, lit from the left.
+  const c = sheet(520, 620), g = c.getContext('2d');
+  const ell = (x, y, rx, ry, fill) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); };
+  const lin = (x0, x1, stops) => { const gr = g.createLinearGradient(x0, 0, x1, 0); stops.forEach(([o, col]) => gr.addColorStop(o, col)); return gr; };
+  g.fillStyle = '#060606'; g.fillRect(0, 0, 520, 620);
+  g.translate(-40, -110);
+  ell(300, 820, 300, 190, lin(0, 600, [[0, '#9a9a9a'], [0.3, '#5a5a5a'], [0.65, '#2c2c2c'], [1, '#101010']]));
+  g.beginPath(); g.moveTo(246, 470); g.lineTo(354, 470); g.lineTo(366, 650); g.quadraticCurveTo(300, 676, 234, 650); g.closePath();
+  g.fillStyle = lin(240, 370, [[0, '#b4b4b4'], [0.55, '#6a6a6a'], [1, '#2a2a2a']]); g.fill();
+  g.filter = 'blur(14px)'; ell(300, 515, 120, 40, 'rgba(0,0,0,.85)'); g.filter = 'none';
+  ell(300, 300, 182, 215, '#121212');
+  ell(158, 358, 20, 42, '#c8c8c8'); ell(442, 358, 18, 40, '#3a3a3a');
+  ell(300, 340, 140, 182, lin(160, 440, [[0, '#ffffff'], [0.5, '#ededed'], [0.74, '#a8a8a8'], [0.92, '#4a4a4a'], [1, '#2a2a2a']]));
+  g.beginPath(); g.moveTo(140, 400); g.bezierCurveTo(104, 60, 496, 60, 460, 400); g.bezierCurveTo(452, 290, 410, 232, 330, 236);
+  g.bezierCurveTo(260, 240, 214, 262, 190, 300); g.bezierCurveTo(168, 330, 156, 360, 140, 400); g.fillStyle = '#101010'; g.fill();
+  g.filter = 'blur(7px)'; ell(244, 352, 44, 24, 'rgba(0,0,0,.7)'); ell(358, 352, 44, 24, 'rgba(0,0,0,.85)'); g.filter = 'none';
+  ell(244, 352, 24, 11, '#f0f0f0'); ell(358, 352, 22, 10, '#b0b0b0');
+  ell(247, 352, 11, 11, '#0a0a0a'); ell(360, 352, 10, 10, '#050505');
+  ell(243, 348, 3.2, 3.2, '#ffffff'); ell(356, 348, 2.4, 2.4, '#d0d0d0');
+  g.strokeStyle = '#0c0c0c'; g.lineCap = 'round'; g.lineWidth = 13;
+  g.beginPath(); g.moveTo(206, 316); g.quadraticCurveTo(244, 296, 282, 312); g.stroke();
+  g.beginPath(); g.moveTo(322, 312); g.quadraticCurveTo(360, 296, 398, 318); g.stroke();
+  g.filter = 'blur(6px)'; g.fillStyle = 'rgba(0,0,0,.75)';
+  g.beginPath(); g.moveTo(308, 352); g.quadraticCurveTo(336, 400, 336, 440); g.lineTo(306, 440); g.quadraticCurveTo(312, 400, 300, 360); g.fill();
+  g.filter = 'none';
+  ell(292, 430, 16, 9, '#ffffff'); ell(278, 440, 8, 4.5, '#141414'); ell(314, 440, 8, 4.5, '#050505');
+  ell(300, 486, 48, 15, lin(250, 350, [[0, '#8a6f6f'], [0.5, '#4a3a3a'], [1, '#1a1414']]));
+  g.strokeStyle = '#050505'; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(254, 485); g.quadraticCurveTo(300, 494, 346, 485); g.stroke();
+  g.filter = 'blur(10px)'; ell(345, 470, 60, 60, 'rgba(0,0,0,.35)'); g.filter = 'none';
+  return c;
+}
+
+// Start: the sample portrait, the characters of this very file, and the first keystroke.
+photo = sample();
+learnGlyphs();
+const faces = ['', '600 ', '800 '].map((w) => document.fonts?.load(w + '16px "JetBrains Mono"'));
+Promise.race([Promise.all(faces), new Promise((ok) => setTimeout(ok, 1500))]).catch(() => {}).then(() => {
+  setup();
+  requestAnimationFrame(frame);
+  let pending = 0;
+  new ResizeObserver(() => {
+    if (ready && laidOut === stage.clientWidth + 'x' + stage.clientHeight) return;
+    cancelAnimationFrame(pending); pending = requestAnimationFrame(setup);
+  }).observe(stage);
+  document.fonts?.ready.then(() => {      // a font that arrives late changes the width of a cell
+    if (!ready) return;
+    ctx.font = font;
+    if (ctx.measureText('M').width !== cw) setup();
+  });
+});
+</script>
+</body>
+</html>
