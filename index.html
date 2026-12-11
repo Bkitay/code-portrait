@@ -45,7 +45,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans
 .status span{flex:none}
 .status #state{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 .status .end{margin-left:auto}
-@media(max-width:600px){.status .end{display:none}}
+.sig{flex:none;padding:0 2px;color:inherit;font-weight:800;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.sig:hover{text-decoration-thickness:2px}
+.sig:focus-visible{outline:2px solid #1a0d08;outline-offset:2px}
+@media(max-width:600px){.status .end{display:none}.sig{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -75,6 +78,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans
   <span id="pos">Ln 1, Col 1</span>
   <span id="count"></span>
   <span class="end">UTF-8 · R: retype</span>
+  <a class="sig" href="https://github.com/Bkitay/code-portrait" target="_blank" rel="noopener">Bkitay</a>
 </footer>
 
 </div>
