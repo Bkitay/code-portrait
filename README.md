@@ -4,7 +4,9 @@ A portrait typed out of its own source code.
 
 **[Live demo](https://bkitay.github.io/code-portrait/)**
 
-Open the page and it starts typing. The code you watch being written is the page's own source, laid out the way a real editor would show it, with indentation, line numbers and syntax colours. Each character takes its brightness from the matching spot in a photo as it lands, so a face appears while the code is still being written.
+Open the page and it starts typing, and it never stops. The code you watch being written is the page's own source, laid out the way a real editor would show it, with indentation, line numbers and syntax colours. Each character takes its brightness from the matching spot in a photo as it lands, so a face appears while the code is still being written.
+
+Once the screen is full, the caret keeps working along the bottom row and the text moves up a line at a time, as it does in an editor. The portrait stays where it is and the code runs through it.
 
 There is no image behind the text. An empty cell stays empty; only the characters carry the portrait. Move the pointer through it and the characters scatter, heat up, turn into other signs for a moment, and spring back.
 
@@ -29,13 +31,19 @@ Open `index.html` in a browser. It is one file, with no build step and no depend
 
 ## How it works
 
-1. The page reads the text of its own `<script>` tag and lays it out on a grid of character cells, wrapping long lines the way an editor does.
+1. The page reads the text of its own `<script>` tag and lays it out on a tape of character rows, wrapping long lines the way an editor does. Only the commented top part of the file is typed, in a loop: plain code is too sparse to hold a face.
 2. The photo is cropped to the shape of that column and reduced to one brightness value per cell.
 3. Every character is drawn once, in every colour and every brightness step, onto an off-screen sheet.
-4. Typing reveals cells in order. Each one is copied from the sheet at the brightness its cell asks for.
-5. The pointer pushes nearby characters with a simple spring-and-damping model. Once the portrait is finished it is cached, and only the characters in motion are redrawn.
+4. Typing reveals cells in order. Each one is copied from the sheet at the brightness its cell asks for. The screen is a window that slides down the tape.
+5. The pointer pushes nearby characters with a simple spring-and-damping model. Rows whose ink has dried are cached; each frame redraws only the bottom rows and the characters in motion.
 
 The source explains itself as it is typed, so reading the page is the documentation.
+
+## The built-in photo
+
+The portrait the page opens with is embedded in `index.html`, in the `<img id="face">` tag. It is not covered by the MIT license. To open with your own picture, replace that tag's `src` with your own image; a data URI keeps everything in one file.
+
+With reduced motion turned on in the system settings, the page skips the typing and shows the finished portrait.
 
 ## Privacy
 
@@ -47,4 +55,4 @@ Built and tested in Chromium (Chrome, Edge). It uses only standard canvas and DO
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code. The built-in portrait photo is excluded: all rights reserved.

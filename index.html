@@ -64,7 +64,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans
   </div>
 </header>
 
-<p class="hint" id="hint">This is a sample drawing, and the code being typed is this page's own source. Load a photo, drop one here, or paste one. Nothing is uploaded: it all stays in your browser.</p>
+<p class="hint" id="hint">The code being typed is this page's own source, and it never stops. Load your own photo, drop one here, or paste one. Nothing is uploaded: it all stays in your browser.</p>
 <main id="stage">
   <canvas id="cv" role="img" aria-label="A portrait made of lines of code. Move the pointer over it to scatter the characters."></canvas>
   <div id="drop" hidden>Drop it here: a photo becomes the portrait, a code file becomes the ink</div>
@@ -78,6 +78,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans
 </footer>
 
 </div>
+
+<!-- The built-in portrait. It is not covered by the MIT licence: put your own photo here in your copy. -->
+<img id="face" alt="" hidden src="data:image/jpeg;base64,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">
 
 <script type="module" id="src">
 /* portrait.js · The lines you are reading are the code that draws this face: the page types its own
@@ -127,7 +130,7 @@ function readPhoto() {  // fits the photo to the code column and reads one brigh
     let v = Math.min(1, Math.max(0, (raw[i] - lo) / span));  // 0 is the darkest spot, 1 the brightest
     if (invert) v = 1 - v;  // on a light backdrop the face comes out dark; "Invert" flips it back
     v = Math.min(1, Math.max(0, 0.5 + (v - 0.5) * contrast));  // contrast opens outwards from mid grey
-    lum[i] = 0.1 + 0.9 * Math.pow(v, 1.4);  // floor of 0.1: even in the darkest spot code is a ghost
+    lum[i] = 0.07 + 0.93 * Math.pow(v, 0.75);  // lifts the mid-tones; the floor keeps dark code a ghost
   }  // empty cells get a value too, but with no character to print there, nothing ever shows in them
   stale = true;  // the light changed, so the cached finished frame is out of date and is stamped again
 }  // from here on the portrait is only this grid of numbers: the photo itself is never shown
@@ -137,7 +140,7 @@ const cellY = (i) => pad + Math.floor(i / cols) * ch;  // and its top edge; cell
 function stamp(g, i, live) {  // prints one character: light from the photo, colour from the syntax
   let v = lum[i] * ink[chr[i]], k = kind[i], c = chr[i], x = cellX(i), y = cellY(i);  // light × ink
   const fresh = cols * 1.5, age = typed - i;  // the last line and a half behind the caret is "wet ink"
-  if (phase === 'type' && age < fresh && v < 0.8) v += (0.8 - v) * (1 - age / fresh) ** 2;  // glows
+  if (phase !== 'done' && age < fresh && v < 0.8) v += (0.8 - v) * (1 - age / fresh) ** 2;  // glows
   if (live) {  // live drawing: a character the pointer touched has moved, warmed, maybe changed shape
     x += ox[i]; y += oy[i];  // its current offset, in pixels, while it springs back to where it belongs
     if (heat[i] > 0.01) v += heat[i] * 0.55;  // a warm character glows, then cools back to its tone
@@ -151,107 +154,123 @@ function stamp(g, i, live) {  // prints one character: light from the photo, col
 // ==== 5 · THE DESK =================================================================================
 function desk(g, row) {  // paints the paper, the highlight on the active line and the line numbers
   g.fillStyle = PAPER; g.fillRect(0, 0, canvas.width, canvas.height);  // graphite everywhere first
-  g.fillStyle = phase === 'type' ? 'rgba(255,255,255,0.04)' : PAPER;  // while typing, the active line
-  g.fillRect(0, pad + row * ch, canvas.width, ch);  // is lit a little, as in any editor, then goes out
+  g.fillStyle = phase !== 'done' ? 'rgba(255,255,255,0.04)' : PAPER;  // while typing, the active line
+  g.fillRect(0, pad + row * ch, canvas.width, ch);  // is lit a little, the way an editor lights it
   g.font = `${Math.max(6, size - 1) * dpr}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
   g.textAlign = 'right'; g.textBaseline = 'middle'; g.globalAlpha = 1 - 0.6 * settle;  // fades later
   for (let r = 0; r <= row; r++) if (lineNo[r]) {  // a wrapped line has no number on its second row
-    g.fillStyle = phase === 'type' && r === row ? '#c9c3b5' : '#4a4e4a';  // active number is lighter
+    g.fillStyle = phase !== 'done' && r === row ? '#c9c3b5' : '#4a4e4a';  // active number is lighter
     g.fillText(lineNo[r], left - cw * 1.5, pad + r * ch + ch / 2);  // right-aligned, left of the column
   }  // the numbers are real: they are the lines of this file; line 1 is the top line of the note above
   g.globalAlpha = 1;  // put the opacity back, so that whatever is drawn next is fully opaque again
-}  // if you have read this far: the rest is in the same file. Pointer physics, typing loop, layout
-// ==== 6 · THE REST =================================================================================
-function sharpen(raw) {
-  // Local contrast: the more a cell differs from the 5×5 average around it, the more that difference is pushed.
-  // Details only a few cells wide (an eye, a brow, a lip) would otherwise vanish on a grid this coarse.
-  const blur = new Float32Array(N), DETAIL = 0.9;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    let sum = 0, n = 0;
-    for (let y = Math.max(0, r - 2); y <= Math.min(rows - 1, r + 2); y++) {
-      for (let x = Math.max(0, c - 2); x <= Math.min(cols - 1, c + 2); x++) { sum += raw[y * cols + x]; n++; }
-    }
-    blur[r * cols + c] = sum / n;
-  }
-  for (let i = 0; i < N; i++) raw[i] = Math.min(1, Math.max(0, raw[i] + (raw[i] - blur[i]) * DETAIL));
-}
-
-function draw(now) {
-  const end = Math.min(typed, N - 1), row = Math.floor(end / cols);
-  if (phase === 'done') {
-    // The finished portrait is stamped once and kept; after that only the characters the pointer touches are redrawn.
-    if (stale) {
-      under = sheet(canvas.width, canvas.height); still = sheet(canvas.width, canvas.height);
-      desk(under.getContext('2d'), rows - 1);
-      const g = still.getContext('2d');
-      g.drawImage(under, 0, 0);
-      for (let i = 0; i < N; i++) if (chr[i]) stamp(g, i, false);
-      stale = false;
-    }
-    ctx.drawImage(still, 0, 0);
-    for (const i of moving) ctx.drawImage(under, cellX(i), cellY(i), cell, ch, cellX(i), cellY(i), cell, ch);
-    for (const i of moving) stamp(ctx, i, true);
-  } else {
-    desk(ctx, row);
-    for (let i = 0; i < typed; i++) if (chr[i]) stamp(ctx, i, true);
-    if (phase === 'type' || Math.floor(now / 200) % 2) {
-      ctx.fillStyle = '#ff7a59';
-      ctx.fillRect(typed < N ? cellX(end) : cellX(end) + cell, cellY(end) + 1, Math.max(2, Math.round(dpr * 2)), ch - 2);
-    }
-  }
-  if (mouse.on) {
-    ctx.strokeStyle = 'rgba(255,122,89,0.35)'; ctx.lineWidth = dpr;
-    ctx.beginPath(); ctx.arc(mouse.x, mouse.y, mouse.reach * 0.3, 0, Math.PI * 2); ctx.stroke();
-  }
-}
-
-function shove(x, y, reach, power, swirl) {
-  // Pushes the characters around the pointer away from it, twists them a little and warms them up.
-  const c0 = Math.max(0, Math.floor((x - reach - left) / cw)), c1 = Math.min(cols - 1, Math.ceil((x + reach - left) / cw));
-  const r0 = Math.max(0, Math.floor((y - reach - pad) / ch)), r1 = Math.min(rows - 1, Math.ceil((y + reach - pad) / ch));
-  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-    const i = r * cols + c;
-    if (!chr[i] || i >= typed) continue;
-    const dx = left + (c + 0.5) * cw + ox[i] - x, dy = pad + (r + 0.5) * ch + oy[i] - y, d = Math.hypot(dx, dy) || 1;
-    if (d > reach) continue;
-    const f = (1 - d / reach) ** 2, k = f * power;
-    vx[i] += (dx / d) * k - (dy / d) * k * swirl + mouse.dx * f * 0.25;
-    vy[i] += (dy / d) * k + (dx / d) * k * swirl + mouse.dy * f * 0.25;
-    heat[i] = Math.min(1, heat[i] + f * 0.5);
-    if (!awake[i]) { awake[i] = 1; moving.push(i); }
-  }
-}
-
-function relax() {
-  // Spring and damping: every character returns to its own cell, and as it cools it becomes itself again.
-  for (let j = moving.length - 1; j >= 0; j--) {
-    const i = moving[j];
-    vx[i] = (vx[i] - ox[i] * 0.07) * 0.86; vy[i] = (vy[i] - oy[i] * 0.07) * 0.86;
-    ox[i] += vx[i]; oy[i] += vy[i]; heat[i] *= 0.93;
-    if (heat[i] > 0.2 && Math.random() < heat[i] * 0.35) mask[i] = noise[Math.floor(Math.random() * noise.length)];
-    else if (heat[i] < 0.12) mask[i] = 0;
-    if (Math.abs(ox[i]) + Math.abs(oy[i]) < 0.1 && Math.abs(vx[i]) + Math.abs(vy[i]) < 0.04 && heat[i] < 0.02) {
-      ox[i] = oy[i] = vx[i] = vy[i] = heat[i] = mask[i] = awake[i] = 0;
-      moving[j] = moving[moving.length - 1]; moving.pop(); wake = 1;
-    }
-  }
-}
-
+}  // that is all the page ever paints besides the characters: paper, one lit row, a column of numbers
+// ==== 6 · LOCAL CONTRAST ===========================================================================
+function sharpen(raw) {  // a detail a few cells wide, an eye or a brow, would vanish on a coarse grid
+  const blur = new Float32Array(N), DETAIL = 0.9;  // so each cell is compared with the 5×5 around it
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {  // for every cell of the grid in turn
+    let sum = 0, n = 0;  // add up the brightness of its neighbours, two cells out in every direction
+    for (let y = Math.max(0, r - 2); y <= Math.min(rows - 1, r + 2); y++) {  // the five rows around it
+      const x0 = Math.max(0, c - 2), x1 = Math.min(cols - 1, c + 2);  // five columns, cut at the edges
+      for (let x = x0; x <= x1; x++) { sum += raw[y * cols + x]; n++; }  // n counts the cells there
+    }  // a cell in a corner has fewer neighbours, so the sum is divided by the count and not by 25
+    blur[r * cols + c] = sum / n;  // the local average: how this spot would look with its detail gone
+  }  // the difference between a cell and that average is the detail itself, and that is what grows
+  for (let i = 0; i < N; i++) {  // brighter than its surroundings gets brighter, darker gets darker
+    raw[i] = Math.min(1, Math.max(0, raw[i] + (raw[i] - blur[i]) * DETAIL));  // kept between 0 and 1
+  }  // photographers call this an unsharp mask; here it keeps a face readable at 100 characters wide
+}  // all of this is arithmetic on a grid of numbers; nothing in this function touches the canvas
+// ==== 7 · ONE FRAME ================================================================================
+function draw(now) {  // paints one frame, up to sixty times a second, while anything on the page moves
+  const end = Math.min(typed, N - 1), row = Math.floor(end / cols);  // the cell and row of the caret
+  if (phase === 'type') {  // the first screenful: everything typed so far is stamped again every frame
+    desk(ctx, row);  // paper first, with the caret's row lit and the line numbers down to that row
+    for (let i = 0; i < typed; i++) if (chr[i]) stamp(ctx, i, true);  // then the ink; no empty cells
+  } else {  // after that, rows whose ink has dried are stamped once onto a hidden sheet and simply kept
+    const dry = phase === 'flow' ? Math.max(0, rows - 3) * cols : N;  // all but the last three rows
+    const fits = under && under.width === canvas.width && under.height === canvas.height;  // resized?
+    if (!fits) under = sheet(canvas.width, canvas.height);  // a hidden sheet for paper and line numbers
+    if (!fits) still = sheet(canvas.width, canvas.height);  // and one for the paper with the dry ink
+    if (stale || settle < 1 || !fits) {  // made again when the text moves up a row or the light changes
+      desk(under.getContext('2d'), rows - 1);  // the bare desk is kept as well: it is what erasing uses
+      const g = still.getContext('2d');  // the kept picture starts as a copy of that bare desk, then
+      g.drawImage(under, 0, 0);  // every dry character is stamped on it once, at rest, in its own cell
+      for (let i = 0; i < dry; i++) if (chr[i]) stamp(g, i, false);  // false: no glow, offset or heat
+      stale = false;  // until the next change, a frame costs one copy plus a few hundred stamps
+    }  // this lets the page run all day: thousands of characters on screen, few of them drawn per frame
+    ctx.drawImage(still, 0, 0);  // each frame begins as that one cheap copy of the kept picture
+    for (const i of moving) if (i < dry) {  // pushed characters are not where the copy shows them
+      const x = cellX(i), y = cellY(i);  // so each one's home cell is wiped with a patch of bare desk
+      ctx.drawImage(under, x, y, cell, ch, x, y, cell, ch);  // all the wiping first, then the stamping
+    }  // in that order, so wiping one cell can never erase a neighbour that has drifted on top of it
+    for (const i of moving) if (i < dry) stamp(ctx, i, true);  // true: with its offset, heat and mask
+    for (let i = dry; i < typed; i++) if (chr[i]) stamp(ctx, i, true);  // then the wet rows, glowing
+  }  // the caret comes last in both branches, so that it is never hidden under a character
+  const x = typed < N ? cellX(end) : cellX(end) + cell;  // it stands at the next cell to be typed
+  ctx.fillStyle = '#ff7a59';  // coral, the one accent on the page: the caret, the lens, the status bar
+  if (phase !== 'done') ctx.fillRect(x, cellY(end) + 1, Math.max(2, Math.round(dpr * 2)), ch - 2);
+  if (!mouse.on) return;  // and if the pointer is over the canvas, the faint ring that marks its lens
+  ctx.strokeStyle = 'rgba(255,122,89,0.35)'; ctx.lineWidth = dpr; ctx.beginPath();  // same coral, thin
+  ctx.arc(mouse.x, mouse.y, mouse.reach * 0.3, 0, Math.PI * 2); ctx.stroke();  // a third of its reach
+}  // the ring is drawn straight onto the frame, and it is simply gone with the next one
+// ==== 8 · THE POINTER ==============================================================================
+function shove(x, y, reach, power, swirl) {  // pushes characters near the pointer, twists, warms them
+  const c0 = Math.max(0, Math.floor((x - reach - left) / cw));  // only the block of cells within reach
+  const c1 = Math.min(cols - 1, Math.ceil((x + reach - left) / cw));  // is visited, not the whole grid
+  const r0 = Math.max(0, Math.floor((y - reach - pad) / ch));  // its first and last column and row
+  const r1 = Math.min(rows - 1, Math.ceil((y + reach - pad) / ch));  // all clamped to the grid's edges
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {  // every cell in that block, in turn
+    const i = r * cols + c;  // cells are numbered row by row: this is the cell's place in every array
+    if (!chr[i] || i >= typed) continue;  // nothing to push in an empty cell, or in one not typed yet
+    const dx = left + (c + 0.5) * cw + ox[i] - x, dy = pad + (r + 0.5) * ch + oy[i] - y;  // the gap
+    const d = Math.hypot(dx, dy) || 1;  // between pointer and character as it is now, not its home cell
+    if (d > reach) continue;  // the block is a square, the reach a circle, so the corners are skipped
+    const f = (1 - d / reach) ** 2, k = f * power;  // the push is strongest at the centre, fading to 0
+    vx[i] += (dx / d) * k - (dy / d) * k * swirl + mouse.dx * f * 0.25;  // away, a little sideways, and
+    vy[i] += (dy / d) * k + (dx / d) * k * swirl + mouse.dy * f * 0.25;  // along with the pointer
+    heat[i] = Math.min(1, heat[i] + f * 0.5);  // being touched warms a character, up to a ceiling of 1
+    if (!awake[i]) { awake[i] = 1; moving.push(i); }  // and puts it on the list of those in motion
+  }  // a click calls this too, with more than twice the reach and nine times the power: a shock wave
+}  // nothing moves here; this only changes speeds. The next function does the moving, once per frame
+function relax() {  // a spring and a damper: every character in motion is pulled back to its own cell
+  for (let j = moving.length - 1; j >= 0; j--) {  // backwards, so settled ones can drop out on the way
+    const i = moving[j];  // only characters on the list are visited; the thousands at rest cost nothing
+    vx[i] = (vx[i] - ox[i] * 0.07) * 0.86; vy[i] = (vy[i] - oy[i] * 0.07) * 0.86;  // pull, friction
+    ox[i] += vx[i]; oy[i] += vy[i]; heat[i] *= 0.93;  // move by its speed; lose 7% of its heat a frame
+    const flicker = heat[i] > 0.2 && Math.random() < heat[i] * 0.35;  // hotter, the more it flickers
+    if (flicker) mask[i] = noise[Math.floor(Math.random() * noise.length)];  // into some other sign
+    else if (heat[i] < 0.12) mask[i] = 0;  // and once it has cooled, it is its own character again
+    const far = Math.abs(ox[i]) + Math.abs(oy[i]), fast = Math.abs(vx[i]) + Math.abs(vy[i]);
+    if (far > 0.1 || fast > 0.04 || heat[i] > 0.02) continue;  // still away, still moving or still warm
+    ox[i] = oy[i] = vx[i] = vy[i] = heat[i] = mask[i] = awake[i] = 0;  // home and cold: put to rest
+    moving[j] = moving[moving.length - 1]; moving.pop(); wake = 1;  // and taken off the list
+  }  // wake asks for one more frame after the last one settles, so the kept picture is shown clean
+}  // that is the whole trick. The rest of the file is plumbing and is not typed: layout, glyphs, files
+// ==== THE REST IS NOT TYPED ========================================================================
 let last = performance.now(), tick = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   if (!ready) return;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.05, (now - last) / 1000), bottom = rows - 1;
   last = now;
   if (phase === 'type') {
-    // Typing speed: like a hand at first, then flowing. The portrait appears in the same moment, line by line.
-    const x = (now - t0) / 1000 / SECONDS;
-    struck = x >= 1 ? total : Math.max(0, Math.floor(total * (Math.exp(CURVE * x) - 1) / (Math.exp(CURVE) - 1)));
+    // The first screenful: like a hand at first, then flowing. The portrait appears in the same moment, line by line.
+    const x = (now - t0) / 1000 / SECONDS, grow = Math.exp(CURVE) - 1;
+    struck = x >= 1 ? total : Math.max(0, Math.floor(total * (Math.exp(CURVE * x) - 1) / grow));
     typed = x >= 1 ? N : caret(struck);
-    if (x >= 1) phase = 'settle';
-  } else if (phase === 'settle') {
-    settle = Math.min(1, settle + (calm ? 1 : dt / 0.8));
-    if (settle === 1) { phase = 'done'; stale = true; }
+    if (x >= 1) {      // the screen is full: carry on at the speed the fill ended with, and slow to a steady hand
+      phase = 'flow'; pace = total * CURVE * (grow + 1) / grow / SECONDS;
+      stroke = Math.max(0, rowB[bottom] - rowA[bottom]) + REST;
+    }
+  } else if (phase === 'flow') {
+    // The typing never stops. The caret works along the bottom row; at the end of it the whole text moves up
+    // a row, as it does in an editor. The portrait stays where it is and the code runs through it.
+    settle = Math.min(1, settle + dt / 0.8);
+    pace += (CRUISE - pace) * Math.min(1, dt * 3);
+    stroke += pace * dt; struck += pace * dt;
+    for (let need = Math.max(0, rowB[bottom] - rowA[bottom]) + REST; stroke >= need; need = Math.max(0, rowB[bottom] - rowA[bottom]) + REST) {
+      stroke -= need; head = (head + 1) % tape.rows; view();
+    }
+    typed = bottom * cols + Math.max(0, Math.min(rowB[bottom], rowA[bottom] + Math.floor(stroke)));
   }
   if (mouse.on) shove(mouse.x, mouse.y, mouse.reach, mouse.push, 0.35);
   mouse.dx *= 0.7; mouse.dy *= 0.7;
@@ -261,34 +280,52 @@ function frame(now) {
 }
 
 function begin() {
-  phase = calm ? 'settle' : 'type'; t0 = performance.now(); settle = 0; stale = true;
+  // With reduced motion there is no typing and no flow: the finished portrait is simply there.
+  head = 0; stroke = 0; view();
+  phase = calm ? 'done' : 'type'; t0 = performance.now(); settle = calm ? 1 : 0; stale = true;
   typed = calm ? N : 0; struck = calm ? total : 0;
 }
 
 function layout() {
-  // The code is laid out the way an editor would: indentation and blank lines are kept, and a line
-  // too long for the column wraps at its edge. An empty cell stays empty; only characters carry the face.
-  chr = new Uint8Array(N); kind = new Uint8Array(N); lineNo = new Int32Array(rows);
-  rowA = new Int16Array(rows); rowB = new Int16Array(rows); keys = new Int32Array(rows + 1);
-  const lines = code.split('\n');
-  let r = 0, n = 0;
-  while (r < rows) {
-    for (let li = 0, at = 0; li < lines.length && r < rows; at += lines[li].length + 1, li++) {
-      const text = lines[li], indent = Math.min(text.search(/\S|$/), cols >> 1);
-      n++;
-      for (let a = 0, first = true; (first || a < text.length) && r < rows; first = false, r++) {
-        const off = first ? 0 : indent;
-        let b = Math.min(text.length, a + cols - off);
-        if (b < text.length) { const gap = text.lastIndexOf(' ', b - 1); if (gap > a + (b - a) / 2) b = gap + 1; }
-        for (let k = a; k < b; k++) { chr[r * cols + off + k - a] = glyph(text[k]); kind[r * cols + off + k - a] = kinds[at + k]; }
-        lineNo[r] = first ? n : 0;
-        rowA[r] = Math.max(off, indent); rowB[r] = off + text.slice(a, b).trimEnd().length;
-        keys[r + 1] = keys[r] + Math.max(0, rowB[r] - rowA[r]) + 1;
-        a = b;
-      }
+  // The whole file is laid out once on a tape of rows, the way an editor would: indentation and blank lines are
+  // kept, and a line too long for the column wraps at its edge. The screen is a window that slides down the tape.
+  const lines = code.split('\n'), spans = [];
+  for (let li = 0, at = 0; li < lines.length && spans.length < 6000; at += lines[li].length + 1, li++) {
+    const text = lines[li], indent = Math.min(text.search(/\S|$/), cols >> 1);
+    for (let a = 0, first = true; first || a < text.length; first = false) {
+      const off = first ? 0 : indent;
+      let b = Math.min(text.length, a + cols - off);
+      if (b < text.length) { const gap = text.lastIndexOf(' ', b - 1); if (gap > a + (b - a) / 2) b = gap + 1; }
+      spans.push([li, at, a, b, off, first, indent]);
+      a = b;
     }
   }
+  const T = spans.length;
+  tape = { rows: T, chr: new Uint8Array(T * cols), kind: new Uint8Array(T * cols), line: new Int32Array(T), a: new Int16Array(T), b: new Int16Array(T) };
+  spans.forEach(([li, at, a, b, off, first, indent], r) => {
+    const text = lines[li];
+    for (let k = a; k < b; k++) { tape.chr[r * cols + off + k - a] = glyph(text[k]); tape.kind[r * cols + off + k - a] = kinds[at + k]; }
+    tape.line[r] = first ? li + 1 : 0;
+    tape.a[r] = Math.max(off, indent); tape.b[r] = off + text.slice(a, b).trimEnd().length;
+  });
+  chr = new Uint8Array(N); kind = new Uint8Array(N); lineNo = new Int32Array(rows);
+  rowA = new Int16Array(rows); rowB = new Int16Array(rows); keys = new Int32Array(rows + 1);
+  head %= T;
+  view();
+}
+
+function view() {
+  // Copies the part of the tape that is on screen into the grid; `head` is the tape row at the top. An empty
+  // cell stays empty, and only characters carry the face. Past its last row the tape starts again from line 1.
+  for (let r = 0; r < rows; r++) {
+    const t = (head + r) % tape.rows;
+    chr.set(tape.chr.subarray(t * cols, (t + 1) * cols), r * cols);
+    kind.set(tape.kind.subarray(t * cols, (t + 1) * cols), r * cols);
+    lineNo[r] = tape.line[t]; rowA[r] = tape.a[t]; rowB[r] = tape.b[t];
+    keys[r + 1] = keys[r] + Math.max(0, rowB[r] - rowA[r]) + 1;
+  }
   total = keys[rows];
+  stale = true;
 }
 
 function caret(n) {
@@ -333,8 +370,10 @@ function setup() {
   measure(); layout(); readPhoto(); buildAtlas();
   ox = new Float32Array(N); oy = new Float32Array(N); vx = new Float32Array(N); vy = new Float32Array(N);
   heat = new Float32Array(N); mask = new Uint8Array(N); awake = new Uint8Array(N); moving = [];
-  if (!ready) { ready = true; begin(); } else if (phase !== 'type') { typed = N; struck = total; }
-  if (phase === 'type') typed = caret(struck);
+  if (!ready) { ready = true; begin(); }
+  else if (phase === 'done') { typed = N; struck = total; }
+  else if (phase === 'flow') { stroke = 0; typed = (rows - 1) * cols; }
+  else typed = caret(struck);
   laidOut = stage.clientWidth + 'x' + stage.clientHeight;
   stale = true; wake = 2;
   draw(performance.now());      // straight away: resizing clears the canvas, and it must never be shown empty
@@ -357,7 +396,8 @@ function learnGlyphs() {
   kinds = colorize(code);
   noise = [...'{}()[];=+-*/<>!&|?:01#$%@xyz_'].map(glyph);
 }
-let kinds = null, laidOut = '', loads = 0;
+const CRUISE = 190, REST = 14;      // keystrokes a second once the screen is full, and the pause at the end of a line
+let kinds = null, laidOut = '', loads = 0, tape = null, head = 0, stroke = 0, pace = 0;
 function glyph(c) { return glyphOf.get(c) ?? (c.trim() ? glyphOf.get('?') : 0); }
 
 function shade(hex, v) {
@@ -378,7 +418,7 @@ function buildAtlas() {
   for (let k = 0; k < KINDS; k++) for (let L = 1; L < LEVELS; L++) {
     const s = k * LEVELS + L, v = L / (LEVELS - 1);
     atlasX[s] = (s % perRow) * G * cell; atlasY[s] = Math.floor(s / perRow) * ch;
-    a.font = (v > 0.8 ? '800 ' : v > 0.55 ? '600 ' : '400 ') + font;      // in bright areas the type gets heavier
+    a.font = (v > 0.72 ? '800 ' : v > 0.42 ? '600 ' : '400 ') + font;      // in bright areas the type gets heavier
     a.fillStyle = shade(THEMES[theme][k], v);
     for (let g = 1; g < G; g++) a.fillText(glyphs[g], atlasX[s] + g * cell, atlasY[s] + ch / 2);
   }
@@ -417,9 +457,10 @@ function report() {
   let r = row;
   while (r > 0 && !lineNo[r]) r--;
   const state = performance.now() < noticeUntil ? notice
-    : { type: 'typing the portrait', settle: 'settling', done: 'ready: move the pointer over it' }[phase];
+    : { type: 'typing the portrait', flow: 'still typing: move the pointer over it', done: 'move the pointer over it' }[phase];
   const pos = `Ln ${lineNo[r]}, Col ${(typed < N ? end % cols : rowB[row]) + 1}`;
-  const count = `${struck.toLocaleString('en-US')} / ${total.toLocaleString('en-US')} keys`;
+  const keysNow = Math.floor(struck).toLocaleString('en-US');
+  const count = phase === 'type' ? `${keysNow} / ${total.toLocaleString('en-US')} keys` : `${keysNow} keys`;
   if (state + pos + count === shown) return;
   shown = state + pos + count;
   $('#state').textContent = state; $('#pos').textContent = pos; $('#count').textContent = count;
@@ -524,45 +565,25 @@ $('#inv').addEventListener('click', (e) => {
 $('#size').addEventListener('input', (e) => { size = +e.target.value; auto = false; setup(); });
 $('#con').addEventListener('input', (e) => { contrast = +e.target.value; if (ready) readPhoto(); });
 
-function sample() {
-  // The sample portrait is not a photo: it is a head drawn here by hand, lit from the left.
-  const c = sheet(520, 620), g = c.getContext('2d');
-  const ell = (x, y, rx, ry, fill) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); };
-  const lin = (x0, x1, stops) => { const gr = g.createLinearGradient(x0, 0, x1, 0); stops.forEach(([o, col]) => gr.addColorStop(o, col)); return gr; };
-  g.fillStyle = '#060606'; g.fillRect(0, 0, 520, 620);
-  g.translate(-40, -110);
-  ell(300, 820, 300, 190, lin(0, 600, [[0, '#9a9a9a'], [0.3, '#5a5a5a'], [0.65, '#2c2c2c'], [1, '#101010']]));
-  g.beginPath(); g.moveTo(246, 470); g.lineTo(354, 470); g.lineTo(366, 650); g.quadraticCurveTo(300, 676, 234, 650); g.closePath();
-  g.fillStyle = lin(240, 370, [[0, '#b4b4b4'], [0.55, '#6a6a6a'], [1, '#2a2a2a']]); g.fill();
-  g.filter = 'blur(14px)'; ell(300, 515, 120, 40, 'rgba(0,0,0,.85)'); g.filter = 'none';
-  ell(300, 300, 182, 215, '#121212');
-  ell(158, 358, 20, 42, '#c8c8c8'); ell(442, 358, 18, 40, '#3a3a3a');
-  ell(300, 340, 140, 182, lin(160, 440, [[0, '#ffffff'], [0.5, '#ededed'], [0.74, '#a8a8a8'], [0.92, '#4a4a4a'], [1, '#2a2a2a']]));
-  g.beginPath(); g.moveTo(140, 400); g.bezierCurveTo(104, 60, 496, 60, 460, 400); g.bezierCurveTo(452, 290, 410, 232, 330, 236);
-  g.bezierCurveTo(260, 240, 214, 262, 190, 300); g.bezierCurveTo(168, 330, 156, 360, 140, 400); g.fillStyle = '#101010'; g.fill();
-  g.filter = 'blur(7px)'; ell(244, 352, 44, 24, 'rgba(0,0,0,.7)'); ell(358, 352, 44, 24, 'rgba(0,0,0,.85)'); g.filter = 'none';
-  ell(244, 352, 24, 11, '#f0f0f0'); ell(358, 352, 22, 10, '#b0b0b0');
-  ell(247, 352, 11, 11, '#0a0a0a'); ell(360, 352, 10, 10, '#050505');
-  ell(243, 348, 3.2, 3.2, '#ffffff'); ell(356, 348, 2.4, 2.4, '#d0d0d0');
-  g.strokeStyle = '#0c0c0c'; g.lineCap = 'round'; g.lineWidth = 13;
-  g.beginPath(); g.moveTo(206, 316); g.quadraticCurveTo(244, 296, 282, 312); g.stroke();
-  g.beginPath(); g.moveTo(322, 312); g.quadraticCurveTo(360, 296, 398, 318); g.stroke();
-  g.filter = 'blur(6px)'; g.fillStyle = 'rgba(0,0,0,.75)';
-  g.beginPath(); g.moveTo(308, 352); g.quadraticCurveTo(336, 400, 336, 440); g.lineTo(306, 440); g.quadraticCurveTo(312, 400, 300, 360); g.fill();
-  g.filter = 'none';
-  ell(292, 430, 16, 9, '#ffffff'); ell(278, 440, 8, 4.5, '#141414'); ell(314, 440, 8, 4.5, '#050505');
-  ell(300, 486, 48, 15, lin(250, 350, [[0, '#8a6f6f'], [0.5, '#4a3a3a'], [1, '#1a1414']]));
-  g.strokeStyle = '#050505'; g.lineWidth = 4;
-  g.beginPath(); g.moveTo(254, 485); g.quadraticCurveTo(300, 494, 346, 485); g.stroke();
-  g.filter = 'blur(10px)'; ell(345, 470, 60, 60, 'rgba(0,0,0,.35)'); g.filter = 'none';
+function softLight() {
+  // Stands in if the built-in photo is missing or cannot be decoded: one soft light on a dark ground.
+  const c = sheet(64, 80), g = c.getContext('2d'), light = g.createRadialGradient(32, 34, 2, 32, 40, 44);
+  light.addColorStop(0, '#fff'); light.addColorStop(1, '#000');
+  g.fillStyle = light; g.fillRect(0, 0, 64, 80);
   return c;
 }
 
-// Start: the sample portrait, the characters of this very file, and the first keystroke.
-photo = sample();
+// Start: the built-in photo, the characters of this very file, and the first keystroke.
+// Only the commented part above is typed, over and over: plain code is too sparse to hold a face.
+const plumbing = code.indexOf('\n// ==== THE REST');
+if (plumbing > 0) code = code.slice(0, plumbing).trimEnd();
+const face = $('#face'), decoded = face?.decode ? face.decode().catch(() => {}) : Promise.resolve();
+photo = face;
 learnGlyphs();
 const faces = ['', '600 ', '800 '].map((w) => document.fonts?.load(w + '16px "JetBrains Mono"'));
-Promise.race([Promise.all(faces), new Promise((ok) => setTimeout(ok, 1500))]).catch(() => {}).then(() => {
+const fontsOrSoon = Promise.race([Promise.all(faces), new Promise((ok) => setTimeout(ok, 1500))]).catch(() => {});
+Promise.all([fontsOrSoon, decoded]).then(() => {
+  if (!face?.naturalWidth) photo = softLight();
   setup();
   requestAnimationFrame(frame);
   let pending = 0;
